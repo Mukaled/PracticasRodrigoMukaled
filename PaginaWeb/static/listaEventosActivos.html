@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Eventos Activos</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+  color: #1b5e20;
+  line-height: 1.7;
+}
+
+header {
+  background: linear-gradient(90deg, #388e3c 0%, #2e7d32 100%);
+  color: white;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+header .acciones {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.acciones button {
+  background: linear-gradient(145deg, #ffffff, #dcedc8);
+  color: #2e7d32;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 12px rgba(162, 217, 166, 0.6);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.acciones button:hover {
+  background: linear-gradient(145deg, #c5e1a5, #a5d6a7);
+  color: #144d14;
+  box-shadow: 0 10px 20px rgba(90, 160, 40, 0.7);
+  transform: translateY(-3px);
+}
+
+.container {
+  padding: 3.5rem 4rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+#lista-eventos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.evento {
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 25px rgba(0, 100, 0, 0.12);
+  color: #1b5e20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.evento:hover {
+  box-shadow: 0 20px 40px rgba(46, 125, 50, 0.3);
+  transform: translateY(-6px);
+  border-color: #81c784;
+}
+
+.evento button {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 15px rgba(46,125,50,0.5);
+  transition: background 0.3s ease, transform 0.25s ease;
+  align-self: flex-start;
+}
+
+.evento button:hover {
+  background: linear-gradient(135deg, #2e7d32, #145214);
+  transform: scale(1.05);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(0,0,0,0.55);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  padding: 2rem 0;
+  box-sizing: border-box;
+}
+
+.modal-contenido {
+  background-color: white;
+  margin: auto;
+  padding: 3rem 3.5rem 4rem 3.5rem;
+  border-radius: 25px;
+  width: 380px;
+  max-width: 90%;
+  color: #1b5e20;
+  box-shadow: 0 15px 35px rgba(0, 100, 0, 0.25);
+  position: relative;
+  font-size: 1.1rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+.cerrar {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #1b5e20;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.cerrar:hover {
+  color: #388e3c;
+}
+
+.modal-contenido h3 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.7rem;
+  letter-spacing: 1.2px;
+  color: #2e7d32;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.modal-contenido p {
+  margin: 0.6rem 0;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.3rem;
+}
+
+button {
+  padding: 0.55rem 1.4rem;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+button.editar {
+  background: linear-gradient(135deg, #66bb6a, #388e3c);
+  color: white;
+  box-shadow: 0 6px 18px rgba(54, 105, 38, 0.6);
+}
+
+button.editar:hover {
+  background: linear-gradient(135deg, #388e3c, #2e7d32);
+  box-shadow: 0 10px 30px rgba(34, 84, 22, 0.8);
+}
+
+button.guardar {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  color: white;
+  box-shadow: 0 6px 18px rgba(46,125,50,0.6);
+}
+
+button.guardar:hover {
+  background: linear-gradient(135deg, #2e7d32, #145214);
+  box-shadow: 0 10px 30px rgba(22, 56, 13, 0.8);
+}
+
+button.cancelar {
+  background: #9e9e9e;
+  color: white;
+  box-shadow: 0 6px 15px rgba(158,158,158,0.5);
+}
+
+button.cancelar:hover {
+  background: #757575;
+  box-shadow: 0 10px 25px rgba(80,80,80,0.7);
+}
+
+input[type="text"], input[type="email"], input[type="number"], input.form-control {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin: 0.6rem 0 1.2rem 0;
+  border-radius: 18px;
+  border: 2px solid #4caf50;
+  box-sizing: border-box;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2e7d32;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #f7fff7;
+}
+
+input.form-control {
+  padding: 12px 16px;
+  font-size: 1.2rem;
+  border: 2px solid #ccc;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  background-color: #fdfdfd;
+  color: #333;
+}
+
+input.form-control:focus {
+  border-color: #2e7d32;
+  outline: none;
+  box-shadow: 0 0 12px rgba(46,125,50,0.7);
+}
+
+.editar-reserva, .eliminar-reserva {
+  padding: 0.6rem 1.4rem;
+  margin-top: 0.7rem;
+  margin-right: 0.7rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.editar-reserva {
+  background: linear-gradient(135deg, #03a9f4, #0288d1);
+  color: white;
+}
+
+.editar-reserva:hover {
+  background: linear-gradient(135deg, #0288d1, #0277bd);
+  box-shadow: 0 8px 24px rgba(2, 120, 189, 0.8);
+}
+
+.eliminar-reserva {
+  background: linear-gradient(135deg, #e53935, #d32f2f);
+  color: white;
+}
+
+.eliminar-reserva:hover {
+  background: linear-gradient(135deg, #b71c1c, #a31515);
+  box-shadow: 0 8px 24px rgba(179, 28, 28, 0.8);
+}
+#btn-cerrar-sesion {
+    background-color: #28a745; /* Verde bootstrap */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  #btn-cerrar-sesion:hover {
+    background-color: #218838; /* Verde más oscuro al pasar el mouse */
+    box-shadow: 0 6px 12px rgba(33, 136, 56, 0.6);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Eventos Activos</h1>
+  <!-- Botones en el header -->
+<div class="acciones">
+  <span id="saludo-usuario"></span>
+  <button onclick="abrirModalMisDatos()">Ver mis datos</button>
+  <button onclick="abrirModalMisReservas()">Ver mis reservas</button>
+</div>
+
+</header>
+
+<div class="container">
+  <div id="lista-eventos"></div>
+</div>
+
+<!-- Modal Mis Datos -->
+<div id="modal-mis-datos" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <h3>Mis Datos</h3>
+    <div id="datos-estaticos">
+      <p><strong>Nombre:</strong> <span id="modal-nombre"></span></p>
+      <p><strong>Correo:</strong> <span id="modal-email"></span></p>
+    </div>
+    <div id="datos-edicion" style="display:none;">
+      <label for="input-nombre">Nombre:</label>
+      <input type="text" id="input-nombre" class="form-control" />
+    
+      <label for="input-email">Correo:</label>
+      <input type="email" id="input-email" class="form-control" />
+    
+      <label for="input-password">Nueva contraseña:</label>
+      <input type="password" id="input-password" class="form-control" />
+    </div>
+    
+    <div class="modal-footer">
+      <button id="btn-editar" class="editar" onclick="activarEdicion()">Editar</button>
+      <button id="btn-guardar" class="guardar" onclick="guardarCambios()" style="display:none;">Guardar</button>
+      <button id="btn-cancelar" class="cancelar" onclick="cancelarEdicion()" style="display:none;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Reserva -->
+<div id="modal-reserva" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarModalReserva()">&times;</span>
+    <h3>Reservar Entradas</h3>
+    <form id="form-reserva" onsubmit="return guardarReserva(event)">
+      <input type="hidden" id="reserva-idEvento" />
+      <label for="input-entradas">Número de entradas:</label>
+      <input type="number" id="input-entradas" class="form-control" min="1" max="10" value="1" required />
+      
+      <label for="input-nombre-reserva">Nombre:</label>
+      <input type="text" id="input-nombre-reserva" class="form-control" required />
+      
+      <label for="input-email-reserva">Email:</label>
+      <input type="email" id="input-email-reserva" class="form-control" required />
+      
+      <div class="modal-footer">
+        <button type="submit" class="guardar">Confirmar Reserva</button>
+        <button type="button" class="cancelar" onclick="cerrarModalReserva()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Modal Mis Reservas -->
+<div id="modal-mis-reservas" class="modal">
+  <div class="modal-contenido" style="width: 400px;">
+    <span class="cerrar" onclick="cerrarModalReservas()">&times;</span>
+    <h3>Mis Reservas</h3>
+    <div id="lista-reservas">
+      <!-- Aquí se insertarán las reservas -->
+    </div>
+    <div style="text-align: center; margin-top: 1rem;">
+      <button class="cancelar" onclick="cerrarModalReservas()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+
+<div style="text-align: center; margin: 2rem 0;">
+  <button id="btn-cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</button>
+</div>
+
+<script>
+  let usuario = null;
+
+  function inicializarUsuario() {
+    const usuarioData = localStorage.getItem('usuario');
+    if (!usuarioData) {
+      alert('No autorizado. Redirigiendo...');
+      window.location.href = 'login.html';
+      return;
+    }
+    usuario = JSON.parse(usuarioData);
+    if (!usuario || usuario.perfil !== 2) {
+      alert('Acceso restringido');
+      window.location.href = 'login.html';
+      return;
+    }
+    document.getElementById('saludo-usuario').textContent = `Hola ${usuario.nombre} ${usuario.apellido || ''}`;
+  }
+
+  async function cargarEventosActivos() {
+    try {
+      const response = await fetch('http://localhost:9003/evento/estado/ACTIVO');
+      if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+      const eventos = await response.json();
+      const contenedor = document.getElementById('lista-eventos');
+      contenedor.innerHTML = '';
+
+      if (eventos.length === 0) {
+        contenedor.innerHTML = '<p>No hay eventos activos en este momento.</p>';
+        return;
+      }
+
+      eventos.forEach(evento => {
+        const div = document.createElement('div');
+        div.className = 'evento';
+        div.innerHTML = `
+          <h3>${evento.nombre}</h3>
+          <p><strong>Fecha:</strong> ${evento.fecha}</p>
+          <p><strong>Lugar:</strong> ${evento.lugar}</p>
+          <p><strong>Descripción:</strong> ${evento.descripcion}</p>
+          <button onclick="abrirModalReserva(${evento.idEvento})">Reservar</button>
+        `;
+        contenedor.appendChild(div);
+      });
+    } catch (error) {
+      console.error('Error al cargar eventos:', error);
+      alert('No se pudieron cargar los eventos.');
+    }
+  }
+
+  async function cargarEventosDestacados() {
+  try {
+    const response = await fetch('http://localhost:9003/evento/destacado/S'); // Asumo que "SI" marca eventos destacados
+    if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+    const eventos = await response.json();
+    const contenedor = document.getElementById('lista-eventos-destacados');
+    contenedor.innerHTML = '';
+
+    if (eventos.length === 0) {
+      contenedor.innerHTML = '<p>No hay eventos destacados en este momento.</p>';
+      return;
+    }
+
+    eventos.forEach(evento => {
+      const div = document.createElement('div');
+      div.className = 'evento destacado';
+      div.innerHTML = `
+        <h3>${evento.nombre}</h3>
+        <p><strong>Fecha:</strong> ${evento.fecha}</p>
+        <p><strong>Lugar:</strong> ${evento.lugar}</p>
+        <p><strong>Descripción:</strong> ${evento.descripcion}</p>
+        <button onclick="abrirModalReserva(${evento.idEvento})">Reservar</button>
+      `;
+      contenedor.appendChild(div);
+    });
+  } catch (error) {
+    console.error('Error al cargar eventos destacados:', error);
+    alert('No se pudieron cargar los eventos destacados.');
+  }
+}
+
+
+  function abrirModalMisDatos() {
+    if (!usuario) return;
+
+    const modal = document.getElementById('modal-mis-datos');
+    modal.style.display = 'block';
+
+    document.getElementById('datos-estaticos').style.display = 'block';
+    document.getElementById('datos-edicion').style.display = 'none';
+
+    document.getElementById('btn-editar').style.display = 'inline-block';
+    document.getElementById('btn-guardar').style.display = 'none';
+    document.getElementById('btn-cancelar').style.display = 'none';
+
+    document.getElementById('modal-nombre').textContent = usuario.nombre;
+    document.getElementById('modal-email').textContent = usuario.email;
+  }
+
+  function cerrarModal() {
+    document.getElementById('modal-mis-datos').style.display = 'none';
+  }
+
+  function activarEdicion() {
+    document.getElementById('datos-estaticos').style.display = 'none';
+    document.getElementById('datos-edicion').style.display = 'block';
+
+    document.getElementById('btn-editar').style.display = 'none';
+    document.getElementById('btn-guardar').style.display = 'inline-block';
+    document.getElementById('btn-cancelar').style.display = 'inline-block';
+
+    document.getElementById('input-nombre').value = usuario.nombre;
+    document.getElementById('input-email').value = usuario.email;
+  }
+
+  function cancelarEdicion() {
+    abrirModalMisDatos();
+  }
+
+  async function guardarCambios() {
+    const nombre = document.getElementById('input-nombre').value.trim();
+    const email = document.getElementById('input-email').value.trim();
+    const nuevaPassword = document.getElementById('input-password').value;
+
+    if (!nombre || !email) {
+      alert('Nombre y correo no pueden estar vacíos.');
+      return;
+    }
+
+    const passwordParaEnviar = nuevaPassword.length > 0 ? nuevaPassword : usuario.password;
+
+    const actualizado = {
+      idUsuario: usuario.idUsuario,
+      nombre: nombre,
+      email: email,
+      perfil: typeof usuario.perfil === 'object' ? usuario.perfil : { idPerfil: usuario.perfil },
+      enabled: usuario.enabled !== undefined ? usuario.enabled : 1,
+      fechaRegistro: usuario.fechaRegistro,
+      password: passwordParaEnviar
+    };
+
+    try {
+      const response = await fetch('http://localhost:9003/usuario/actualizar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(actualizado)
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Error al actualizar usuario: ${errorText}`);
+      }
+
+      alert('Datos actualizados correctamente');
+
+      usuario.nombre = nombre;
+      usuario.email = email;
+      if (nuevaPassword.length > 0) {
+        usuario.password = nuevaPassword;
+      }
+      localStorage.setItem('usuario', JSON.stringify(usuario));
+
+      abrirModalMisDatos();
+
+    } catch (error) {
+      alert(error.message);
+      console.error(error);
+    }
+  }
+
+  // Modal reserva
+
+  function abrirModalReserva(idEvento) {
+    const modal = document.getElementById('modal-reserva');
+    modal.style.display = 'block';
+
+    document.getElementById('reserva-idEvento').value = idEvento;
+
+    document.getElementById('input-nombre-reserva').value = usuario.nombre || '';
+    document.getElementById('input-email-reserva').value = usuario.email || '';
+    document.getElementById('input-entradas').value = 1;
+  }
+
+  function cerrarModalReserva() {
+    document.getElementById('modal-reserva').style.display = 'none';
+  }
+
+  async function guardarReserva(event) {
+  event.preventDefault();
+
+  const idEvento = parseInt(document.getElementById('reserva-idEvento').value);
+  const entradas = parseInt(document.getElementById('input-entradas').value);
+  const nombre = document.getElementById('input-nombre-reserva').value.trim();
+  const email = document.getElementById('input-email-reserva').value.trim();
+
+  if (!entradas || entradas < 1) {
+    alert('Introduce un número válido de entradas.');
+    return false;
+  }
+  if (!nombre || !email) {
+    alert('Por favor, completa todos los campos.');
+    return false;
+  }
+
+  // Construir objeto reserva para enviar al backend
+  const reserva = {
+    usuario: { idUsuario: usuario.idUsuario },
+    evento: { idEvento: idEvento },
+    precioVenta: 50.0,       // Ajusta este valor si tienes otro método para calcular el precio
+    observaciones: '',       // Puedes añadir un input para observaciones si quieres
+    cantidad: entradas
+  };
+
+  try {
+    const response = await fetch('http://localhost:9003/reservas/altaReserva', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reserva)
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error('Error al reservar: ' + errorText);
+    }
+
+    const reservaGuardada = await response.json();
+
+    alert(`Reserva realizada con éxito. ID reserva: ${reservaGuardada.idReserva}`);
+
+    cerrarModalReserva();
+  } catch (error) {
+  alert('Has hecho ya reservas en este evento, no puedes hacer mas, pero si editarla.');
+  console.error(error);
+  }
+
+
+  return false;
+}
+
+
+  // Cerrar modales al hacer click fuera del contenido
+  window.onclick = function(event) {
+    const modalReserva = document.getElementById('modal-reserva');
+    const modalMisDatos = document.getElementById('modal-mis-datos');
+    if (event.target === modalReserva) {
+      cerrarModalReserva();
+    }
+    if (event.target === modalMisDatos) {
+      cerrarModal();
+    }
+  };
+
+  window.onload = () => {
+    inicializarUsuario();
+    cargarEventosActivos();
+  };
+  async function abrirModalMisReservas() {
+    if (!usuario) return;
+
+    const modal = document.getElementById('modal-mis-reservas');
+    modal.style.display = 'block';
+
+    const listaReservasDiv = document.getElementById('lista-reservas');
+    listaReservasDiv.innerHTML = 'Cargando reservas...';
+
+    try {
+      const response = await fetch(`http://localhost:9003/reservas/usuario/${usuario.idUsuario}`);
+      if (!response.ok) throw new Error('Error al cargar reservas');
+
+      const reservas = await response.json();
+
+      if (reservas.length === 0) {
+        listaReservasDiv.innerHTML = '<p>No tienes reservas registradas.</p>';
+        return;
+      }
+
+      let html = '<ul style="list-style:none; padding:0;">';
+      reservas.forEach(r => {
+        const nombreEvento = (r.evento && r.evento.nombre) ? r.evento.nombre : 'N/D';
+        html += `
+          <li style="border-bottom:1px solid #ccc; padding: 10px 0;" id="reserva-${r.idReserva}">
+            <strong>Evento:</strong> ${nombreEvento}<br>
+            <strong>Cantidad:</strong> <span id="cantidad-${r.idReserva}">${r.cantidad}</span><br>
+            <strong>Precio:</strong> ${r.precioVenta} €<br>
+            <strong>Observaciones:</strong> <span id="obs-${r.idReserva}">${r.observaciones || 'Ninguna'}</span><br>
+            <button class="editar-reserva" onclick="editarReserva(${r.idReserva}, ${r.cantidad}, '${r.observaciones || ''}')">Editar</button>
+            <button class="eliminar-reserva" onclick="eliminarReserva(${r.idReserva})">Eliminar</button>
+          </li>`;
+      });
+      html += '</ul>';
+      listaReservasDiv.innerHTML = html;
+
+    } catch (error) {
+      console.error(error);
+      listaReservasDiv.innerHTML = '<p>Error al cargar reservas.</p>';
+    }
+  }
+
+  function cerrarModalReservas() {
+    document.getElementById('modal-mis-reservas').style.display = 'none';
+  }
+
+  function editarReserva(id, cantidad, observaciones) {
+    const nuevaCantidad = prompt('Editar cantidad de entradas:', cantidad);
+    if (nuevaCantidad === null) return;
+
+    const nuevasObs = prompt('Editar observaciones:', observaciones);
+    if (nuevasObs === null) return;
+
+    guardarEdicionReserva(id, parseInt(nuevaCantidad), nuevasObs);
+  }
+
+  async function guardarEdicionReserva(idReserva, cantidad, observaciones) {
+    try {
+      const response = await fetch('http://localhost:9003/reservas/actualizarReserva', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idReserva, cantidad, observaciones })
+      });
+
+      if (!response.ok) throw new Error('No se pudo actualizar la reserva.');
+
+      alert('Reserva actualizada correctamente.');
+
+      document.getElementById(`cantidad-${idReserva}`).textContent = cantidad;
+      document.getElementById(`obs-${idReserva}`).textContent = observaciones || 'Ninguna';
+
+    } catch (error) {
+      console.error(error);
+      alert('Error al actualizar reserva.');
+    }
+  }
+
+  async function eliminarReserva(idReserva) {
+  if (!confirm('¿Estás seguro de que deseas eliminar esta reserva?')) return;
+
+  try {
+    const response = await fetch(`http://localhost:9003/reservas/${idReserva}`, {
+      method: 'DELETE'
+    });
+
+    if (!response.ok) throw new Error('No se pudo eliminar la reserva.');
+
+    alert('Reserva eliminada correctamente.');
+
+    const item = document.getElementById(`reserva-${idReserva}`);
+    if (item) item.remove();
+
+  } catch (error) {
+    console.error(error);
+    alert('Error al eliminar reserva.');
+  }
+}
+function cerrarSesion() {
+    localStorage.removeItem('usuario');
+    localStorage.removeItem('usuarioPerfil');
+    window.location.href = 'proyecto.html';
+  }
+
+</script>
+
+</body>
+</html>

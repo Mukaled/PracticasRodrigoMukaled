@@ -1,0 +1,131 @@
+:root {
+  --verde-principal: #2e7d32;
+  --verde-claro: #66bb6a;
+  --verde-oscuro: #1b5e20;
+  --gris-claro: #f9f9f9;
+  --gris-texto: #555;
+  --sombra: rgba(46, 125, 50, 0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--gris-texto);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.registro-usuario {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  padding: 50px 40px 60px 40px;
+  background: rgba(255 255 255 / 0.15);
+  box-shadow: 0 8px 32px rgba(46, 125, 50, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255 255 255 / 0.3);
+  text-align: center;
+  color: var(--verde-oscuro);
+  overflow: hidden;
+}
+
+.registro-usuario h2 {
+  background: white;
+  color: var(--verde-oscuro);
+  font-weight: 800;
+  font-size: 2.3rem;
+  padding: 15px 30px;
+  border-radius: 50px;
+  box-shadow: 0 10px 20px var(--sombra);
+  display: inline-block;
+  margin-bottom: 40px;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+#login-form label {
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: left;
+  margin-left: 5px;
+  user-select: none;
+}
+
+#login-form input[type="email"],
+#login-form input[type="password"] {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--verde-claro);
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline-offset: 2px;
+  background: white;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.05);
+}
+
+#login-form input[type="email"]:focus,
+#login-form input[type="password"]:focus {
+  border-color: var(--verde-oscuro);
+  box-shadow: 0 0 10px var(--verde-oscuro);
+  outline: none;
+}
+
+#login-form button {
+  margin-top: 10px;
+  padding: 18px 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(45deg, var(--verde-claro), var(--verde-oscuro));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px var(--sombra);
+  transition: background 0.4s ease, transform 0.25s ease;
+  user-select: none;
+}
+
+#login-form button:hover {
+  background: linear-gradient(45deg, var(--verde-oscuro), var(--verde-claro));
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px var(--sombra);
+}
+
+#login-form button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  .registro-usuario {
+    padding: 40px 30px 50px 30px;
+  }
+  
+  .registro-usuario h2 {
+    font-size: 1.8rem;
+    padding: 12px 25px;
+  }
+
+  #login-form input[type="email"],
+  #login-form input[type="password"] {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+
+  #login-form button {
+    font-size: 1.1rem;
+    padding: 16px 0;
+  }
+}

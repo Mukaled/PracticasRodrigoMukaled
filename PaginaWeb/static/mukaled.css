@@ -1,0 +1,41 @@
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+  }
+  
+  #perfil {
+    background-color: #ffffff;
+    padding: 40px;
+  }
+  
+  .perfil-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+  }
+  
+  .perfil-info img {
+    width: 400px;
+    height: 400px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  
+  .descripcion {
+    flex: 1;
+  }
+  
+  .descripcion h3 {
+    color: #28a745;
+    margin-bottom: 20px;
+  }
+  
+  .descripcion p {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: justify;
+  }
+  

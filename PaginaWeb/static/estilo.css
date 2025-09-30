@@ -1,0 +1,1012 @@
+/* Estilos generales para la página */
+body {
+  font-family: Arial, sans-serif; /* Tipografía moderna */
+  margin: 0; /* Elimina el margen por defecto */
+  padding: 0; /* Elimina el relleno por defecto */
+  background-color: #ffffff; /* Fondo blanco para la página */
+}
+
+/* Estilos del encabezado */
+/* Estilo para el encabezado con imagen de fondo */
+header {
+background-image: url('fotos/page-image.png'); /* Agrega tu imagen aquí */
+background-size: cover; /* Asegura que la imagen cubra toda el área */
+background-position: center center; /* Centra la imagen */
+background-repeat: no-repeat; /* Evita que se repita la imagen */
+color: white; /* Color blanco para el texto en el encabezado */
+padding: 10px 0; /* Espaciado en la parte superior e inferior del encabezado */
+}
+
+/* Contenedor del logo */
+.logo-container {
+  text-align: center; /* Centra el logo horizontalmente */
+  margin-bottom: 20px; /* Espaciado debajo del logo */
+}
+
+/* Logo */
+.logo-container img {
+  height: 200px; /* Tamaño del logo */
+  width: 400px;
+}
+
+/* Banner principal con imagen de fondo */
+.banner {
+  background: url('event-banner.jpg') no-repeat center center; /* Coloca la imagen de fondo */
+  background-size: cover; /* Asegura que la imagen cubra todo el área del banner */
+  height: 150px; /* Altura del banner */
+  display: flex; /* Usamos Flexbox para centrar el contenido */
+  align-items: center; /* Centra el contenido verticalmente */
+  justify-content: center; /* Centra el contenido horizontalmente */
+  text-align: center; /* Alinea el texto al centro */
+  color: rgb(0, 0, 0); /* Texto blanco en el banner */
+}
+
+
+/* Estilo del texto principal del banner */
+.banner-content h1 {
+  font-size: 40px; /* Tamaño grande para el título */
+  font-weight: bold; /* Texto en negrita */
+}
+
+/* Estilo para el párrafo del banner */
+.banner-content p {
+  font-size: 18px; /* Tamaño de la fuente para el párrafo */
+  margin-top: 10px; /* Espaciado superior del párrafo */
+}
+
+/* Botón de llamada a la acción (CTA) */
+.cta-button {
+  background-color: #388E3C; /* Verde para el botón */
+  color: white; /* Texto blanco en el botón */
+  padding: 15px 30px; /* Espaciado dentro del botón */
+  text-decoration: none; /* Elimina el subrayado del enlace */
+  font-size: 16px; /* Tamaño de la fuente en el botón */
+  border-radius: 5px; /* Bordes redondeados en el botón */
+  margin-top: 20px; /* Espaciado superior */
+}
+
+/* Efecto cuando el usuario pasa el ratón sobre el botón */
+.cta-button:hover {
+  background-color: #2C6B2F; /* Verde más oscuro cuando pasas el ratón por encima */
+}
+
+/* Barra de navegación */
+.navigation {
+  padding: 15px 30px; /* Espaciado dentro de la barra */
+  text-decoration: none; /* Elimina el subrayado del enlace */
+  font-size: 16px; /* Tamaño de la fuente en el botón */
+  border-radius: 5px; /* Bordes redondeados en el botón */
+  margin-top: 20px; /* Espaciado superior */
+  padding: 10px 0; /* Espaciado dentro de la barra */
+}
+
+/* Menú de navegación */
+nav ul {
+  list-style-type: none; /* Elimina los puntos de la lista */
+  margin: 0; /* Elimina el margen de la lista */
+  padding: 0; /* Elimina el relleno de la lista */
+  display: flex; /* Dispone los enlaces en línea */
+  justify-content: center; /* Centra los enlaces en la barra */
+}
+
+nav ul li {
+  margin-right: 20px; /* Espaciado de 20px entre los enlaces */
+}
+
+/* Estilo de los enlaces en el menú */
+nav ul li a {
+background-color: #388E3C; /* Fondo verde */
+  color: #ffffff; /* Color blanco para los enlaces */
+  text-decoration: none; /* Elimina el subrayado de los enlaces */
+  font-size: 16px; /* Tamaño de la fuente de los enlaces */
+  padding: 10px 10px; /* Espaciado dentro del enlace */
+  border-radius: 5px; /* Bordes redondeados para que el recuadro se vea bien */
+  transition: all 0.3s ease; /* Suaviza el efecto de transición */
+}
+
+/* Efecto cuando el usuario pasa el ratón sobre los enlaces */
+nav ul li a:hover {
+  background-color: rgb(255, 255, 255); /* Fondo blanco cuando pasas el ratón */
+  color: #388E3C; /* Cambia el color del texto a verde */
+  border: 2px solid #388E3C; /* Añade un borde verde alrededor del enlace */
+}
+
+/* Estilo para la sección "Quiénes somos" */
+#quienes-somos {
+  background-color: #0000000e; /* Gris claro de fondo para la sección */
+  padding: 50px 20px; /* Espaciado dentro de la sección */
+  text-align: center;
+  background-image: url(fotos/FS_Sport_Titelbild_web.jpg);
+}
+
+
+
+/* Estilo para la sección de miembros del equipo */
+.team {
+  display: flex; /* Utiliza Flexbox para alinear los miembros */
+  justify-content: space-around; /* Espaciado entre los miembros */
+  flex-wrap: wrap; /* Permite que los miembros se acomoden en varias filas si es necesario */
+  gap: 20px; /* Espaciado entre los elementos */
+}
+
+/* Estilo de cada miembro del equipo */
+.team-member {
+  background-color: #FFFFFF; /* Fondo blanco para cada miembro */
+  padding: 20px; /* Espaciado interno */
+  border-radius: 10px; /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave para crear profundidad */
+  text-align: center; /* Centra el texto de cada miembro */
+  width: 280px; /* Ancho fijo para cada miembro */
+  transition: transform 0.3s ease; /* Transición suave para el efecto hover */
+}
+
+/* Efecto hover para los miembros */
+.team-member:hover {
+  transform: translateY(-10px); /* Eleva el elemento al pasar el cursor */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); /* Aumenta la sombra para mayor profundidad */
+}
+
+/* Estilo de las imágenes de los miembros */
+.team-member img {
+  border-radius: 50%; /* Hace que las imágenes sean circulares */
+  width: 150px; /* Tamaño de las imágenes */
+  height: 150px; /* Mantiene la proporción de las imágenes */
+  object-fit: cover; /* Ajusta la imagen para que cubra todo el área */
+  margin-bottom: 20px; /* Espaciado debajo de la imagen */
+}
+
+/* Estilo para los nombres de los miembros */
+.team-member h3 {
+  font-size: 22px; /* Tamaño del nombre */
+  font-weight: bold; /* Negrita para el nombre */
+  color: #388E3C; /* Color verde para el nombre */
+  margin-bottom: 10px; /* Espaciado debajo del nombre */
+}
+
+/* Estilo para los cargos de los miembros */
+.team-member p {
+  font-size: 16px; /* Tamaño del texto de los cargos */
+  color: #777777; /* Gris claro para el cargo */
+  margin-bottom: 10px; /* Espaciado debajo del cargo */
+}
+
+.noticias-deporte {
+  padding: 50px 20px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.noticias-deporte h2 {
+  color: white;
+  background-color: #388E3C;
+  margin: auto;
+  margin-bottom: 30px;
+  height: 50px;
+}
+
+.noticias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.noticia {
+  background-color: #f0f2f5;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.noticia:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(56, 142, 60, 0.4);
+}
+
+.noticia img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.noticia h4 {
+  margin: 10px;
+  color: #222;
+}
+
+.noticia p {
+  padding: 0 10px 15px;
+  color: #555;
+  font-size: 14px;
+}
+
+
+
+/* Estilos para la sección de próximos eventos */
+#proximos-eventos {
+  background-color: #F4F4F4;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+#proximos-eventos h2 {
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #ffffff;
+  background-color: #388E3C;
+}
+
+.eventos {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.evento {
+  background-color: #FFFFFF;
+  width: 30%;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.evento img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.evento h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.evento p {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.evento a.btn-detalles {
+  background-color: #388E3C;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.evento:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.evento a.btn-detalles:hover {
+  background-color: #2C6B2F;
+}
+
+/* Estilo para la sección de filtro rápido */
+#filtro-rapido {
+  background-color: #ECEFF1;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+#filtro-rapido h2 {
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #388E3C;
+}
+
+#filtro-rapido form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#filtro-rapido label {
+  font-size: 18px;
+  color: #333;
+  display: block;
+}
+
+#filtro-rapido select, 
+#filtro-rapido input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 200px;
+  max-width: 100%;
+}
+
+#filtro-rapido button {
+  padding: 12px 25px;
+  background-color: #388E3C;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#filtro-rapido button:hover {
+  background-color: #2C6B2F;
+}
+
+
+/* Estilo para la sección de llamado a la acción (CTA) */
+#cta {
+  background-color: #388E3C;
+  color: white;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+#cta h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+#cta p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+#cta .cta-button {
+  background-color: white;
+  color: #388E3C;
+  padding: 15px 30px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 5px;
+}
+
+#cta .cta-button:hover {
+  background-color: #2C6B2F;
+  color: white;
+}
+
+/* Estilo para la sección del formulario */
+#formulario-evento {
+  background-color: #f8f9fa;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+#formulario-evento h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #388E3C;
+}
+
+#formulario-evento p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+#formulario-evento form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#formulario-evento label {
+  font-size: 18px;
+  color: #333;
+  text-align: left;
+}
+
+#formulario-evento input, 
+#formulario-evento select {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#formulario-evento button {
+  padding: 12px 20px;
+  background-color: #388E3C;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#formulario-evento button:hover {
+  background-color: #2C6B2F;
+}
+
+#formulario-evento input[type="file"] {
+  border: none;
+  padding: 10px;
+  background-color: #f0f2f5;
+}
+
+#formulario-evento input:required, 
+#formulario-evento select:required {
+  border: 1px solid #ff0000; /* Red border to indicate required fields */
+}
+
+#formulario-evento input:focus, 
+#formulario-evento select:focus {
+  border-color: #388E3C; /* Change border color on focus */
+  outline: none;
+}
+/* Aseguramos que el contenedor de la barra de navegación se mueva hacia la derecha */
+.navigation {
+  padding-left: 470px; /* Añade espacio a la izquierda del contenedor de la barra de navegación */
+  padding-right: 0px; /* Añade espacio a la derecha */
+}
+
+.navigation nav {
+  display: flex; /* Alinea todos los elementos en una fila */
+  justify-content: space-between; /* Asegura que el contenido se distribuya correctamente */
+  align-items: center; /* Alinea verticalmente los elementos al centro */
+  width: 100%; /* Asegura que el nav ocupe todo el ancho disponible */
+}
+
+/* Estilos para la lista de navegación */
+.navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex; /* Disposición en fila */
+  justify-content: center; /* Centra los elementos dentro de la barra de navegación */
+  flex-grow: 1; /* Permite que esta lista crezca para ocupar el espacio disponible */
+}
+
+/* Estilos para la lista de "Iniciar sesión" y "Registrarse" */
+.login {
+display: flex; /* Usa flexbox para alinear los botones */
+justify-content: flex-end; /* Alinea los botones al final (derecha) */
+margin-left: 20px; /* Espacio entre los enlaces y el botón */
+margin-right: 20px; /* Añade espacio a la derecha */
+gap: 10px; /* Espacio entre los botones */
+}
+
+/* Estilos para los elementos dentro de la lista */
+.login li {
+list-style: none; /* Elimina el estilo de lista */
+}
+
+/* Estilos para los enlaces (Iniciar sesión y Registrarse) */
+.login li a {
+background-color: #388E3C; /* Fondo verde */
+color: white; /* Color blanco para el texto */
+padding: 10px 20px; /* Relleno del botón */
+border-radius: 8px; /* Bordes redondeados */
+text-decoration: none; /* Elimina el subrayado */
+transition: background-color 0.3s ease, color 0.3s ease; /* Transiciones suaves para el fondo y color */
+}
+
+/* Efecto hover para los enlaces (Iniciar sesión y Registrarse) */
+.login li a:hover {
+background-color: white; /* Fondo blanco */
+color: #388E3C; /* Cambia el color del texto a verde */
+}
+
+/* Estilo para los enlaces del botón "Registrarse" (si se necesita un estilo diferente) */
+.login li a.register {
+background-color: #2C6B2F; /* Fondo verde más oscuro */
+}
+
+.login li a.register:hover {
+background-color: white; /* Fondo blanco */
+color: #2C6B2F; /* Cambia el color del texto a verde más oscuro */
+}
+
+
+
+
+.video-hero {
+  position: relative;
+  width: 100%;
+  height: 40vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px); /* efecto blur si es compatible */
+  z-index: -1;
+}
+
+.hero-text {
+  z-index: 2;
+  color: white;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  animation: fadeSlideUp 1.5s ease-out;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  transform: perspective(800px) rotateX(5deg);
+}
+
+.hero-text h1, .hero-text h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.hero-text span {
+  color: #4CAF50;
+  font-weight: bold;
+  font-style: italic;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.hero-text span:hover {
+  color: #81c784;
+  transform: scale(1.1);
+}
+
+/* Animación de entrada */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-text h1, .hero-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text {
+    padding: 10px;
+  }
+}
+
+
+.cta-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-button:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.5);
+}
+
+
+.bg-video {
+  position: absolute;          /* يضع الفيديو بشكل مطلق داخل العنصر الحاوي */
+  top: 50%;                    /* يحدد نقطة البداية من المنتصف عمودياً */
+  left: 50%;                   /* يحدد نقطة البداية من المنتصف أفقياً */
+  width: auto;                 /* العرض يتغير تلقائياً */
+  height: 120%;               /* ارتفاع أكبر من 100% لملء المساحة */
+  transform: translate(-50%, -50%); /* لنقل العنصر لنصف عرضه وارتفاعه ليكون في المنتصف */
+  object-fit: cover;           /* لضمان أن الفيديو يغطي المنطقة بشكل مناسب */
+  z-index: 1;                  /* ترتيب العنصر في الطبقات */
+  opacity: 0.3;                /* شفافية منخفضة، لجعل المحتوى واضح فوقه */
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.noticias-deporte .content {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.noticias-deporte h2 {
+  margin-bottom: 30px;
+  background: rgba(56, 142, 60, 0.8);
+  padding: 10px 0;
+}
+
+/* Sección Quiénes Somos: Tarjetas 3D con overlay de nombre */
+.team {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.team-member {
+  width: 200px;
+  height: 280px;
+  perspective: 1000px;
+}
+
+.team-member .card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Al hover gira la tarjeta y aplica glow */
+.team-member:hover .card {
+  transform: rotateY(180deg);
+  box-shadow:
+    0 0 10px rgba(56, 142, 60, 0.5),
+    0 0 20px rgba(56, 142, 60, 0.4),
+    0 0 30px rgba(56, 142, 60, 0.3);
+}
+
+/* Frontal y reverso comparten base */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Lado frontal: imagen a full */
+.card-front {
+  background: #fff;
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Overlay de nombre (invisible hasta hover) */
+.name-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 8px 0;
+  text-align: center;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.team-member:hover .name-overlay {
+  opacity: 1;
+}
+
+/* Lado trasero */
+.card-back {
+  background: #4CAF50;
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-back p {
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+.card-back .info-btn {
+  background: #00000065;
+  color: #ffffff;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+}
+
+.card-back .info-btn:hover {
+  background: #00000088;
+}
+
+/* Secciones de detalle */
+.miembro-detalle {
+  padding: 40px 20px;
+  background: #f2f2f2;
+  text-align: center;
+  display: none;
+}
+
+.miembro-detalle img {
+  width: 200px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.site-footer {
+  position: relative;
+  color: #fff;
+  background-color: #333;
+  padding: 50px 20px;
+}
+
+.footer-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.footer-content {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  border-bottom: 2px solid #28a745;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+.social-links a {
+  margin-right: 10px;
+}
+
+.social-links a img {
+  width: 25px;
+  height: 25px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* Button to scroll to top */
+#btn-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: none;
+  padding: 10px;
+  background: #388E3C;
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 999;
+}
+
+#btn-top:hover {
+  background: #2C6B2F;
+}
+
+
+
+
+.noticias-deporte {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 20px;
+}
+
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -1; /* Coloca el video detrás del texto */
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1; /* Lo pone encima del video pero debajo del texto */
+}
+
+#welcome {
+  z-index: 2; /* Asegura que el texto esté por encima del video */
+}
+/* Dropdown Buttons */
+.login {
+  display: flex;
+  gap: 10px;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  background-color: #388E3C;
+  color: white;
+  padding: 8px 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dropbtn i {
+  margin-left: 6px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+}
+
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Modal Overlay */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 100%;
+  padding: 20px;
+  position: relative;
+}
+
+/* Close Button */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Forms inside modal */
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-content label {
+  font-weight: bold;
+}
+
+.modal-content input {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.modal-content button {
+  background-color: #388E3C;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

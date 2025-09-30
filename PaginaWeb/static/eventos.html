@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sport House – Administrar Eventos</title>
+  <link rel="stylesheet" href="estilo1.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+   body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+  color: #1b5e20;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  text-align: center;
+  margin: 3rem 0 2rem;
+  font-weight: 800;
+  font-size: 2.8rem;
+  color: #2e7d32;
+  letter-spacing: 1.2px;
+  text-shadow: 2px 2px 6px rgba(46, 125, 50, 0.35);
+  text-transform: uppercase;
+}
+
+#eventos-lista {
+  list-style: none;
+  max-width: 960px;
+  margin: 0 auto 4rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+#eventos-lista li {
+  background: #ffffffdd;
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  box-shadow:
+    0 6px 15px rgba(46, 125, 50, 0.15),
+    0 3px 6px rgba(0, 0, 0, 0.08);
+  color: #1b5e20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  will-change: transform, box-shadow;
+}
+
+#eventos-lista li:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 14px 30px rgba(46, 125, 50, 0.25),
+    0 6px 12px rgba(0, 0, 0, 0.12);
+  background: #c8e6c9ee;
+}
+
+#eventos-lista li .content h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #2e7d32;
+  line-height: 1.1;
+  text-transform: capitalize;
+}
+
+#eventos-lista li .content .description {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #4a7f3dcc;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.acciones {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: flex-start;
+}
+
+.acciones button {
+  flex: 1 1 120px;
+  padding: 0.65rem 1.4rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.12);
+  transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  user-select: none;
+}
+
+.acciones button i {
+  font-size: 1.2rem;
+}
+
+/* Botones específicos con colores actualizados y sombras */
+.acciones button.details-btn {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4);
+}
+.acciones button.details-btn:hover {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(30, 90, 20, 0.5);
+}
+
+.acciones button.ver-reservas-btn {
+  background: linear-gradient(135deg, #039be5, #0277bd);
+  box-shadow: 0 4px 12px rgba(2, 119, 189, 0.4);
+}
+.acciones button.ver-reservas-btn:hover {
+  background: linear-gradient(135deg, #015a9c, #014f86);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(1, 85, 78, 0.5);
+}
+
+.acciones button.edit-btn {
+  background: linear-gradient(135deg, #fdd835, #fbc02d);
+  color: #3e3e3e;
+  box-shadow: 0 4px 12px rgba(251, 192, 45, 0.5);
+}
+.acciones button.edit-btn:hover {
+  background: linear-gradient(135deg, #fbc02d, #f9a825);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(183, 142, 0, 0.6);
+}
+
+.acciones button.delete-btn {
+  background: linear-gradient(135deg, #e53935, #d32f2f);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.5);
+}
+.acciones button.delete-btn:hover {
+  background: linear-gradient(135deg, #b71c1c, #9b1111);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(139, 17, 17, 0.6);
+}
+
+/* Modal base styling */
+.modal, .modal3d {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(27, 94, 32, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal-content, .modal-content3d {
+  background-color: #f9fff9;
+  margin: 8% auto;
+  padding: 3rem 3.5rem 3.5rem;
+  border-radius: 20px;
+  width: 360px;
+  max-width: 90vw;
+  color: #1b5e20;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  position: relative;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.modal-content h3, .modal-content3d h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: #2e7d32;
+  text-shadow: 2px 2px 8px rgba(46, 125, 50, 0.35);
+  text-transform: uppercase;
+}
+
+.cerrar, .close-btn {
+  position: absolute;
+  top: 18px; right: 24px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #1b5e20;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: color 0.4s ease;
+  user-select: none;
+}
+
+.cerrar:hover, .close-btn:hover {
+  color: #2e7d32;
+}
+
+/* Inputs */
+input[type="text"], input[type="email"], input[type="number"], input[type="date"], select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin: 0.6rem 0 1.2rem 0;
+  border-radius: 12px;
+  border: 2px solid #43a047;
+  box-sizing: border-box;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #f9fff9;
+  color: #1b5e20;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="date"]:focus, select:focus {
+  border-color: #2e7d32;
+  outline: none;
+  box-shadow: 0 0 12px rgba(46, 125, 50, 0.7);
+}
+
+/* Modal buttons */
+.modal-content button, .modal-content3d button {
+  padding: 0.7rem 1.7rem;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-left: 12px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  box-shadow: 0 5px 15px rgb(46 125 50 / 0.25);
+}
+
+#guardarCambios {
+  background-color: #2e7d32;
+  color: #fff;
+  box-shadow: 0 5px 20px #1b5e20cc;
+}
+#guardarCambios:hover {
+  background-color: #145214;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px #145214cc;
+}
+
+#cancelarEdit {
+  background-color: #616161;
+  color: white;
+  box-shadow: 0 5px 20px #424242cc;
+}
+#cancelarEdit:hover {
+  background-color: #484848;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px #303030cc;
+}
+
+/* Botones centrales */
+.boton-centro {
+  text-align: center;
+  margin: 3rem 0 4rem;
+}
+
+/* CTA Buttons */
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(45deg, #43a047, #2e7d32);
+  color: white;
+  font-weight: 800;
+  padding: 18px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 12px 25px rgba(67, 160, 71, 0.4);
+  transition: all 0.4s ease;
+  font-size: 1.2rem;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  border: none;
+  user-select: none;
+}
+.cta-button:hover {
+  background: linear-gradient(45deg, #2e7d32, #43a047);
+  box-shadow: 0 18px 35px rgba(46, 125, 50, 0.7);
+  transform: translateY(-4px);
+}
+/* Modal base styling */
+.modal, .modal3d {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(27, 94, 32, 0.4); /* Opacidad bajada de 0.75 a 0.4 */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Modal base styling */
+.modal, .modal3d {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(27, 94, 32, 0.5); /* Fondo menos oscuro */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-y: auto;
+  padding: 1rem; /* Para que no pegue en los bordes */
+}
+
+.modal-content, .modal-content3d {
+  background-color: #f9fff9;
+  margin: 5% auto;
+  padding: 3.5rem 4rem 4rem;
+  border-radius: 25px;
+  width: 500px;
+  max-width: 95vw;
+  color: #1b5e20;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.modal-content:hover, .modal-content3d:hover {
+  transform: scale(1.02);
+}
+
+/* Inputs más grandes y estilos */
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="number"],
+.modal-content input[type="date"],
+.modal-content select {
+  font-size: 1.15rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 15px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #a7d8a7;
+  transition: border-color 0.3s ease;
+}
+.modal-content input[type="text"]:focus,
+.modal-content input[type="email"]:focus,
+.modal-content input[type="number"]:focus,
+.modal-content input[type="date"]:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 8px #2e7d32a8;
+}
+
+/* Botones más grandes y con sombra */
+.modal-content button, .modal-content3d button {
+  padding: 0.85rem 2rem;
+  font-size: 1.15rem;
+  border-radius: 18px;
+  box-shadow: 0 7px 22px rgb(46 125 50 / 0.35);
+  margin-left: 15px;
+  background-color: #2e7d32;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.modal-content button:hover, .modal-content3d button:hover {
+  background-color: #145214;
+}
+
+/* Mejorar el botón cerrar (más grande y destacado) */
+.cerrar, .close-btn {
+  top: 15px;
+  right: 20px;
+  font-size: 36px;
+  font-weight: 900;
+  color: #2e7d32;
+  position: absolute;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.cerrar:hover, .close-btn:hover {
+  color: #145214;
+  transform: scale(1.2);
+}
+
+/* Responsive básico */
+@media (max-width: 600px) {
+  .modal-content, .modal-content3d {
+    width: 90vw;
+    padding: 2rem 1.5rem 2.5rem;
+  }
+  .modal-content button, .modal-content3d button {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <h1>Administración de Eventos</h1>
+
+  <ul id="eventos-lista"></ul>
+
+ <!-- Modal detalles sin botones Editar y Borrar -->
+<div id="detalle3D" class="modal3d" style="display:none;">
+  <div class="modal-content3d">
+    <button class="close-btn">×</button>
+    <h2>Detalles del Evento</h2>
+    <div id="detalle3DContenido"></div>
+    <!-- Se eliminó el div con botones editar y borrar -->
+  </div>
+</div>
+
+
+  <div id="editForm" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h3>Editar Evento</h3>
+      <input type="hidden" id="eventoId"/>
+      <label>Nombre:</label><input type="text" id="nombre"/><br/>
+      <label>Descripción:</label><input type="text" id="descripcion"/><br/>
+      <label>Fecha Inicio:</label><input type="date" id="fechaInicio"/><br/>
+      <label>Duración (unidad):</label>
+      <select id="unidadDuracion">
+        <option value="HORAS">Horas</option>
+        <option value="DIAS">Días</option>
+      </select><br/>
+      <label>Duración (número):</label><input type="number" id="duracion"/><br/>
+      <label>Dirección:</label><input type="text" id="direccion"/><br/>
+      <label>Aforo Máximo:</label><input type="number" id="aforoMaximo"/><br/>
+      <label>Estado:</label>
+      <select id="estado">
+        <option value="ACTIVO">Activo</option>
+        <option value="TERMINADO">Terminado</option>
+        <option value="CANCELADO">Cancelado</option>
+      </select><br/>
+      <label>Destacado:</label>
+      <select id="destacado">
+        <option value="S">Sí</option>
+        <option value="N">No</option>
+      </select><br/>
+      <label>Precio:</label><input type="number" step="0.01" id="precio"/><br/>
+      <label>ID Tipo Evento:</label><input type="number" id="idTipo"/><br/>
+      <label>Fecha Alta:</label><input type="date" id="fechaAlta"/><br/>
+      <button id="guardarCambios">Guardar</button>
+      <button id="cancelarEdit">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="boton-centro">
+    <a href="subir-evento.html" class="cta-button">Publicar Tu Evento</a>
+  </div>
+
+  <div class="boton-centro">
+    <button id="logoutBtn" class="cta-button">Cerrar sesión</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const perfil = localStorage.getItem('usuarioPerfil');
+      if (perfil !== '1') {
+        alert('No tienes permiso para acceder a esta página.');
+        window.location.href = 'loginAdmin.html';
+        return;
+      }
+
+      async function cargarEventos() {
+        try {
+          const response = await fetch('http://localhost:9003/evento/todos');
+          if (!response.ok) throw new Error(`Error al obtener los eventos: ${response.status} ${response.statusText}`);
+          const eventos = await response.json();
+          const lista = document.getElementById('eventos-lista');
+          lista.innerHTML = '';
+
+          eventos.forEach(evento => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+              <div class="content">
+                <h3>${evento.nombre}</h3>
+                <p class="description">${evento.descripcion}</p>
+              </div>
+              <div class="acciones">
+                <button class="details-btn" onclick="mostrarDetalles(${evento.idEvento})"><i class="fas fa-info-circle"></i> Detalles</button>
+                <button class="edit-btn" onclick="editarEvento(${evento.idEvento})"><i class="fas fa-edit"></i> Editar</button>
+                <button class="delete-btn" onclick="borrarEvento(${evento.idEvento})"><i class="fas fa-trash-alt"></i> Borrar</button>
+                <button class="ver-reservas-btn" onclick="verReservas(${evento.idEvento})"><i class="fas fa-calendar-check"></i> Ver Reservas</button>
+              </div>
+            `;
+            lista.appendChild(li);
+          });
+        } catch (error) {
+          console.error('Error al cargar los eventos:', error);
+          alert('No se pudieron cargar los eventos. Detalles del error: ' + error.message);
+        }
+      }
+
+      cargarEventos();
+
+      window.mostrarDetalles = function(idEvento) {
+        const modal3d = document.getElementById('detalle3D');
+        const contenido3d = document.getElementById('detalle3DContenido');
+
+        fetch(`http://localhost:9003/evento/uno/${idEvento}`)
+          .then(response => {
+            if (!response.ok) throw new Error(`Error al obtener los detalles del evento: ${response.status}`);
+            return response.json();
+          })
+          .then(evento => {
+            contenido3d.innerHTML = `
+              <h3>${evento.nombre}</h3>
+              <p><strong>Descripción:</strong> ${evento.descripcion}</p>
+              <p><strong>Fecha Inicio:</strong> ${evento.fechaInicio}</p>
+              <p><strong>Unidad:</strong> ${evento.unidadDuracion} — ${evento.duracion}</p>
+              <p><strong>Dirección:</strong> ${evento.direccion}</p>
+              <p><strong>Aforo:</strong> ${evento.aforoMaximo}</p>
+              <p><strong>Estado:</strong> ${evento.estado}</p>
+              <p><strong>Destacado:</strong> ${evento.destacado}</p>
+              <p><strong>Precio:</strong> ${evento.precio}</p>
+              <p><strong>Tipo ID:</strong> ${evento.tipo.idTipo}</p>
+              <p><strong>Fecha Alta:</strong> ${evento.fechaAlta}</p>
+            `;
+            modal3d.style.display = 'block';
+          })
+          .catch(error => {
+            console.error('Error al obtener detalles:', error);
+            alert('Error al obtener los detalles del evento: ' + error.message);
+          });
+      };
+
+      window.editarEvento = function(idEvento) {
+        fetch(`http://localhost:9003/evento/uno/${idEvento}`)
+          .then(response => response.json())
+          .then(evento => {
+            document.getElementById('eventoId').value = evento.idEvento;
+            document.getElementById('nombre').value = evento.nombre;
+            document.getElementById('descripcion').value = evento.descripcion;
+            document.getElementById('fechaInicio').value = evento.fechaInicio;
+            document.getElementById('unidadDuracion').value = evento.unidadDuracion;
+            document.getElementById('duracion').value = evento.duracion;
+            document.getElementById('direccion').value = evento.direccion;
+            document.getElementById('aforoMaximo').value = evento.aforoMaximo;
+            document.getElementById('estado').value = evento.estado;
+            document.getElementById('destacado').value = evento.destacado;
+            document.getElementById('precio').value = evento.precio;
+            document.getElementById('idTipo').value = evento.tipo.idTipo;
+            document.getElementById('fechaAlta').value = evento.fechaAlta;
+            document.getElementById('editForm').style.display = 'block';
+          })
+          .catch(error => {
+            console.error('Error al obtener evento para edición:', error);
+            alert('No se pudo obtener el evento para editar.');
+          });
+      };
+
+      document.getElementById('guardarCambios').onclick = function() {
+        const evento = {
+          idEvento: +document.getElementById('eventoId').value,
+          nombre: document.getElementById('nombre').value,
+          descripcion: document.getElementById('descripcion').value,
+          fechaInicio: document.getElementById('fechaInicio').value,
+          unidadDuracion: document.getElementById('unidadDuracion').value,
+          duracion: +document.getElementById('duracion').value,
+          direccion: document.getElementById('direccion').value,
+          aforoMaximo: +document.getElementById('aforoMaximo').value,
+          estado: document.getElementById('estado').value,
+          destacado: document.getElementById('destacado').value,
+          precio: parseFloat(document.getElementById('precio').value),
+          tipo: { idTipo: +document.getElementById('idTipo').value },
+          fechaAlta: document.getElementById('fechaAlta').value
+        };
+
+        fetch('http://localhost:9003/evento/editar', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(evento)
+        })
+          .then(response => {
+            if (response.ok) {
+              alert('Evento actualizado');
+              document.getElementById('editForm').style.display = 'none';
+              cargarEventos();
+            } else {
+              alert('Error al actualizar evento');
+            }
+          })
+          .catch(error => console.error('Error al actualizar evento:', error));
+      };
+
+      window.borrarEvento = function(id) {
+        if (!confirm('¿Estás seguro de que deseas eliminar este evento?')) return;
+
+        fetch(`http://localhost:9003/evento/eliminar/${id}`, { method: 'DELETE' })
+          .then(response => {
+            if (response.ok) {
+              alert('Evento eliminado correctamente');
+              cargarEventos();
+            } else {
+              alert('Hubo un error al intentar eliminar el evento');
+            }
+          })
+          .catch(error => {
+            console.error('Error al eliminar el evento:', error);
+            alert('Hubo un problema al eliminar el evento.');
+          });
+      };
+
+      document.getElementById('logoutBtn').onclick = function() {
+        localStorage.clear();
+        window.location.href = 'proyecto.html';
+      };
+
+      document.querySelector('.close-btn').onclick = function() {
+        document.getElementById('detalle3D').style.display = 'none';
+      };
+
+      document.getElementById('cancelarEdit').onclick = function() {
+        document.getElementById('editForm').style.display = 'none';
+      };
+
+      // Ver reservas (actualizado para mostrar solo email del cliente)
+      window.verReservas = function(idEvento) {
+        fetch(`http://localhost:9003/reservas/evento/${idEvento}`)
+          .then(response => {
+            if (!response.ok) throw new Error(`Error al obtener reservas: ${response.status} ${response.statusText}`);
+            return response.json();
+          })
+          .then(reservas => {
+            if (reservas.length === 0) {
+              alert('Este evento no tiene reservas');
+            } else {
+              let reservasList = `<h3>Reservas para el Evento ID: ${idEvento}</h3><ul>`;
+              reservas.forEach(reserva => {
+                const email = reserva.cliente?.email ?? 'No disponible';
+
+                reservasList += `
+                  <li>
+                    <p><strong>Email del cliente:</strong> ${reserva.email}</p>
+                    <p><strong>Cantidad de entradas:</strong> ${reserva.cantidad}</p>
+                  </li>
+                `;
+
+              });
+              reservasList += '</ul>';
+              const modalContent = document.getElementById('detalle3DContenido');
+              modalContent.innerHTML = reservasList;
+              document.getElementById('detalle3D').style.display = 'block';
+            }
+          })
+          .catch(error => {
+            console.error('Error al obtener reservas:', error);
+            alert('No se pudieron obtener las reservas. Detalles del error: ' + error.message);
+          });
+      };
+    });
+  </script>
+</body>
+</html>

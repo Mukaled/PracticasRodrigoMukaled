@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sport House - Contacto y Tickets</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    /* Tu estilo CSS aquí */
+    body {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 50px 20px;
+      text-align: center;
+      perspective: 1000px;
+    }
+
+    header h1 {
+      font-size: 3em;
+      letter-spacing: 2px;
+      animation: bounceIn 1s ease-out;
+      transform: rotateX(10deg);
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    /* Animación y estilo de los otros elementos */
+    .contact-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      max-width: 600px;
+      width: 100%;
+      transform: scale(0.95);
+      transition: all 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: scale(1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2em;
+      color: #ffd700;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      background-color: rgba(255, 255, 255, 0.8);
+      color: #000;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: #ffd700;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #e6c200;
+      transform: scale(1.03);
+    }
+
+    .success-message {
+      display: none;
+      color: #ffd700;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .logo img {
+  width: 100px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sport House <br>¡Informate a cerca de los eventos deportivos activos en nuestra pagina!</h1>
+  </header>
+
+  <div class="contact-container">
+    <div class="form-container">
+      <div class="logo">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/10691/10691575.png"
+          alt="Sport House Logo"
+        />
+      </div>
+      <h2>Enviar Mensaje / Ticket</h2>
+      <form id="contactForm">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required />
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="evento">Selecciona un evento</label>
+        <select id="evento" name="evento" required>
+          <option value="">Selecciona un evento</option>
+          <!-- Opciones cargadas dinámicamente -->
+        </select>
+
+        <button type="submit">Enviar</button>
+
+        <div class="success-message" id="successMessage">
+          ✅ ¡Gracias por tu mensaje!
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:9003/evento/todos"; // Cambia la URL según tu backend
+
+    const selectEvento = document.getElementById("evento");
+    const form = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+
+    // Cargar eventos del backend y llenar el select
+    async function cargarEventos() {
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error("Error al cargar eventos");
+
+        const eventos = await response.json();
+
+        // Vaciar opciones menos la placeholder
+        selectEvento.innerHTML = '<option value="">Selecciona un evento</option>';
+
+        eventos.forEach((evento) => {
+          const option = document.createElement("option");
+          option.value = evento.idEvento; // Asegúrate que coincida con el nombre del ID en JSON
+          option.textContent = `${evento.nombre} - ${evento.precio}€`;
+          selectEvento.appendChild(option);
+        });
+      } catch (error) {
+        console.error("Error cargando eventos:", error);
+        alert("No se pudieron cargar los eventos. Intenta más tarde.");
+      }
+    }
+
+    // Evento submit del formulario
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("email").value.trim();
+      const eventoSeleccionadoId = selectEvento.value;
+
+      if (!eventoSeleccionadoId) {
+        alert("Por favor, selecciona un evento.");
+        return;
+      }
+
+      try {
+        // Buscar info del evento seleccionado en el listado cargado
+        const response = await fetch(API_URL);
+        const eventos = await response.json();
+        const evento = eventos.find((ev) => ev.idEvento == eventoSeleccionadoId);
+
+        if (!evento) {
+          alert("Evento no encontrado.");
+          return;
+        }
+
+        // Aquí puedes enviar el formulario a tu backend si quieres guardar el ticket/mensaje
+        // Por ahora mostramos solo el mensaje de éxito
+
+        const mensajeFinal = `Gracias ${nombre}, hemos recibido tu peticion para informarte sobre el evento "${evento.nombre}". El precio es de ${evento.precio}€. Para apuntarte al evento tendrás que registrarte e iniciar sesion en nuestra página web.`;
+
+        successMessage.textContent = mensajeFinal;
+        successMessage.style.display = "block";
+
+        form.reset();
+      } catch (error) {
+        console.error("Error al procesar el formulario:", error);
+        alert("Ocurrió un error al enviar el formulario.");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", cargarEventos);
+  </script>
+</body>
+</html>

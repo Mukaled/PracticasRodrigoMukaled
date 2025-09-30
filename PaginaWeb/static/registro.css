@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --verde-principal: #2ecc71;
+  --verde-oscuro: #27ae60;
+  --gris-oscuro: #2c3e50;
+  --gris-claro: #ecf0f1;
+  --blanco: #fff;
+  --sombra-suave: rgba(0, 0, 0, 0.1);
+  --sombra-fuerte: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  color: var(--gris-oscuro);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.6); /* Overlay oscura para contraste */
+  z-index: -1;
+  backdrop-filter: blur(5px);
+}
+
+.registro-usuario {
+    background: #fff;
+    border-radius: 32px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px 60px;      /* Más ancho: aumento padding horizontal */
+    width: 100%;
+    max-width: 480px;        /* Un poco más ancho que antes */
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+    /* Para menos alto, reducimos un poco el padding vertical */
+  }
+  
+  #login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;               /* Reducido un poco para menor altura */
+  }
+  
+
+#login-form label {
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: left;
+  margin-bottom: 6px;
+  color: var(--gris-oscuro);
+  user-select: none;
+  letter-spacing: 0.03em;
+}
+
+#login-form input {
+  padding: 16px 20px;
+  font-size: 1rem;
+  border: 2px solid var(--gris-claro);
+  border-radius: 12px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline-offset: 3px;
+  background: #fafafa;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+#login-form input::placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+#login-form input:focus {
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 10px var(--verde-principal);
+  background: #fff;
+  outline: none;
+}
+
+#login-form button {
+  background: linear-gradient(135deg, var(--verde-principal), var(--verde-oscuro));
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 18px 0;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px var(--sombra-fuerte);
+  transition: background 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+#login-form button:hover {
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-principal));
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px var(--sombra-fuerte);
+}
+
+#login-form button:active {
+  transform: scale(0.97);
+  box-shadow: 0 8px 18px var(--sombra-fuerte);
+}
+
+/* Para que no bloquee el form la capa ::before */
+.registro-usuario::before {
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .registro-usuario {
+    padding: 40px 30px 50px 30px;
+    max-width: 90vw;
+  }
+
+  .registro-usuario h2 {
+    font-size: 2.2rem;
+    margin-bottom: 28px;
+  }
+
+  #login-form {
+    gap: 22px;
+  }
+
+  #login-form label {
+    font-size: 0.9rem;
+  }
+
+  #login-form input {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+
+  #login-form button {
+    font-size: 1.1rem;
+    padding: 16px 0;
+  }
+}

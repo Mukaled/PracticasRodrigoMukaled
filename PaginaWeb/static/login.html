@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - Sport House</title>
+  <link rel="stylesheet" href="estilologin.css" />
+</head>
+<body>
+  <section class="registro-usuario">
+    <h2 style="color: black;">Iniciar Sesión <br> Cliente </h2>
+    <form id="login-form">
+      <label for="usuario-correo">Correo electrónico:</label>
+      <input type="email" id="usuario-correo" placeholder="Correo electrónico" required />
+
+      <label for="usuario-contraseña">Contraseña:</label>
+      <input
+        type="password"
+        id="usuario-contraseña"
+        placeholder="Contraseña"
+        required
+        autocomplete="off"
+      />
+
+      <button type="submit">Iniciar sesión </button>
+    </form>
+  </section>
+
+  <script>
+    window.onload = () => {
+      document.getElementById('login-form').reset();
+    };
+
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById('usuario-correo').value.trim();
+      const password = document.getElementById('usuario-contraseña').value.trim();
+
+      try {
+        const response = await fetch('http://localhost:9003/usuario/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+
+        if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+
+        const result = await response.json();
+
+        if (result && result.perfil && typeof result.perfil.idPerfil !== 'undefined') {
+          if (result.perfil.idPerfil === 2) {
+            alert('Login exitoso');
+
+            // Guardamos el usuario completo (idUsuario, email, nombre, apellido) en localStorage
+            // Asegúrate que tu backend te envía nombre y apellido, si no, ajusta aquí
+            const usuario = {
+              idUsuario: result.idUsuario,
+              email: result.email || email,
+              nombre: result.nombre || '',
+              apellido: result.apellido || '',
+              perfil: result.perfil.idPerfil
+            };
+            localStorage.setItem('usuario', JSON.stringify(usuario));
+
+            window.location.href = 'listaEventosActivos.html';
+          } else if (result.perfil.idPerfil === 1) {
+            alert('Acceso denegado: no puedes iniciar sesión como administrador.');
+          } else {
+            alert('Perfil no autorizado para esta aplicación.');
+          }
+        } else {
+          alert('Login fallido: usuario o contraseña incorrectos');
+        }
+      } catch (error) {
+        console.error('Error en la petición:', error);
+        alert('Ha ocurrido un error al intentar iniciar sesión.');
+      }
+    });
+  </script>
+</body>
+</html>

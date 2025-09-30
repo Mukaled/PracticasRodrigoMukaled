@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Eventos</title>
+  // esto no va bien
+     <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f0f8ff;
+    }
+    .evento-lista {
+      margin: 20px 0;
+    }
+    .evento-item {
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #333;
+      border-radius: 5px;
+      background-color: #fff;
+    }
+    .evento-item a {
+      text-decoration: none;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lista de Eventos</h1>
+
+  <div id="eventos" class="evento-lista"></div>
+
+  <script>
+    // جلب البيانات باستخدام fetch
+    fetch('http://localhost:9003/evento/todos')
+      .then(response => response.json())
+      .then(data => {
+        const eventosContainer = document.getElementById('eventos');
+        
+        data.forEach(evento => {
+          const eventoDiv = document.createElement('div');
+          eventoDiv.classList.add('evento-item');
+          
+          // إنشاء الرابط لعرض تفاصيل الحدث
+          const eventoLink = document.createElement('a');
+          eventoLink.href = `detalle.html?nombre=${encodeURIComponent(evento.nombre)}&descripcion=${encodeURIComponent(evento.descripcion)}&fechaInicio=${encodeURIComponent(evento.fechaInicio)}`;
+          eventoLink.textContent = evento.nombre;
+          
+          eventoDiv.appendChild(eventoLink);
+          eventosContainer.appendChild(eventoDiv);
+        });
+      })
+      .catch(error => console.error('Error al cargar los eventos:', error));
+  </script>
+</body>
+</html>

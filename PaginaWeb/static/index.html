@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sport House – Administrar Eventos</title>
+  <!-- ربط ملف الستايل -->
+  <link rel="stylesheet" href="estilo1.css" />
+  <!-- أيقونات Font-Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <h1>Administración de Eventos</h1>
+  <ul id="eventos-lista"></ul>
+
+  <!-- ـــ نافذة تفاصيل ثلاثية الأبعاد -->
+  <div id="detalle3D" class="modal3d">
+    <div class="modal-content3d">
+      <button class="close-btn">×</button>
+      <h2>Detalles del Evento</h2>
+      <div id="detalle3DContenido"></div>
+      <div class="botones3d">
+        <button id="editar3D" class="edit-btn"><i class="fas fa-edit"></i> Editar</button>
+        <button id="borrar3D" class="delete-btn"><i class="fas fa-trash-alt"></i> Borrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ـــ نموذج التعديل -->
+  <div id="editForm" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h3>Editar Evento</h3>
+      <input type="hidden" id="eventoId"/>
+
+      <label>Nombre:</label>
+      <input type="text" id="nombre"/><br/>
+
+      <label>Descripción:</label>
+      <input type="text" id="descripcion"/><br/>
+
+      <label>Fecha Inicio:</label>
+      <input type="date" id="fechaInicio"/><br/>
+
+      <label>Duración (unidad):</label>
+      <select id="unidadDuracion">
+        <option value="HORAS">Horas</option>
+        <option value="DIAS">Días</option>
+      </select><br/>
+
+      <label>Duración (número):</label>
+      <input type="number" id="duracion"/><br/>
+
+      <label>Dirección:</label>
+      <input type="text" id="direccion"/><br/>
+
+      <label>Aforo Máximo:</label>
+      <input type="number" id="aforoMaximo"/><br/>
+
+      <label>Estado:</label>
+      <select id="estado">
+        <option value="ACTIVO">Activo</option>
+        <option value="TERMINADO">Terminado</option>
+        <option value="CANCELADO">Cancelado</option>
+      </select><br/>
+
+      <label>Destacado:</label>
+      <select id="destacado">
+        <option value="S">Sí</option>
+        <option value="N">No</option>
+      </select><br/>
+
+      <label>Precio:</label>
+      <input type="number" step="0.01" id="precio"/><br/>
+
+      <label>ID Tipo Evento:</label>
+      <input type="number" id="idTipo"/><br/>
+
+      <label>Fecha Alta:</label>
+      <input type="date" id="fechaAlta"/><br/>
+
+      <button id="guardarCambios">Guardar</button>
+      <button id="cancelarEdit">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ربط السكربت -->
+  <script src="Flitro1.js"></script>
+
+  <!-- سكربت بسيط لعرض مثال على إضافة عنصر -->
+  <script>
+    // مثال لإضافة عنصر بشكل صحيح
+    const lista = document.getElementById('eventos-lista');
+
+    const evento = {
+  descripcion: "This is a very long description that tests proper text wrapping inside the element. You can add more content here.",
+  nombre: "Event name"
+};
+
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="content">
+        <p class="description">${evento.descripcion}</p>
+      </div>
+      <div class="acciones">
+        <button class="details-btn"><i class="fas fa-info-circle"></i></button>
+        <button class="edit-btn"><i class="fas fa-edit"></i></button>
+        <button class="delete-btn"><i class="fas fa-trash-alt"></i></button>
+      </div>
+    `;
+    lista.appendChild(li);
+  </script>
+</body>
+</html>

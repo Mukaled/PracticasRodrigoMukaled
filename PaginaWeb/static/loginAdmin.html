@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Admin - Sport House</title>
+  <link rel="stylesheet" href="estilologin.css">
+</head>
+<body>
+  <section class="registro-usuario">
+    <h2 style="color: black;">Iniciar Sesión<br> Administrador </h2>
+    <form id="login-form">
+      <label for="usuario-correo">Correo electrónico:</label>
+      <input type="email" id="usuario-correo" placeholder="Correo electrónico" required>
+      
+      <label for="usuario-contraseña">Contraseña:</label>
+      <input type="password" id="usuario-contraseña" placeholder="Contraseña" required>
+      
+      <button type="submit">Iniciar sesión</button>
+    </form>
+  </section>
+
+  <script>
+    // Espera el evento de envío del formulario
+    document.getElementById('login-form').addEventListener('submit', async function(event) {
+      event.preventDefault(); // Previene el comportamiento por defecto del formulario
+  
+      const email = document.getElementById('usuario-correo').value;
+      const password = document.getElementById('usuario-contraseña').value;
+  
+      console.log('Datos enviados al backend:', { email, password });
+  
+      try {
+        // Realiza la petición al backend
+        const response = await fetch('http://localhost:9003/usuario/loginAdmin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+  
+        // Si la respuesta no es correcta, muestra un error
+        if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+  
+        const result = await response.json();
+        console.log('Respuesta del servidor:', result);
+  
+        // Si el login es exitoso
+        if (result === 2) {
+          alert('Login exitoso: Administrador');
+          localStorage.setItem('usuarioPerfil', '1'); // Guarda el perfil como '1' para admin
+          window.location.href = "eventos.html"; // Redirige al dashboard del admin
+        } else {
+          // Si el login falla
+          alert('Login fallido: usuario o contraseña incorrectos');
+          document.getElementById('usuario-correo').value = ''; // Limpia el campo de correo
+          document.getElementById('usuario-contraseña').value = ''; // Limpia el campo de contraseña
+        }
+  
+      } catch (error) {
+        console.error('Error en la petición:', error);
+        alert('Ha ocurrido un error al intentar iniciar sesión.');
+        document.getElementById('usuario-correo').value = ''; // Limpia el campo de correo
+        document.getElementById('usuario-contraseña').value = ''; // Limpia el campo de contraseña
+      }
+    });
+  </script>
+  
+</body>
+</html>

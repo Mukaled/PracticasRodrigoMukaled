@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subir Evento Deportivo</title>
+  <link rel="stylesheet" href="estiloevento.css" />
+
+  <script>
+    window.onload = function () {
+      const perfil = localStorage.getItem('usuarioPerfil');
+      if (!perfil) {
+        const redireccion = encodeURIComponent(window.location.pathname);
+        window.location.href = `login.html?redirect=${redireccion}`;
+      }
+    };
+  </script>
+</head>
+<body>
+  <section id="formulario-evento">
+    <div class="container">
+      <h2>Sube tu Evento Deportivo</h2>
+      <p>Completa el formulario para que tu evento sea considerado. Será validado por el administrador antes de su publicación.</p>
+
+      <form id="evento-form">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required />
+
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion" required />
+
+        <label for="aforo_maximo">Aforo máximo:</label>
+        <input type="number" id="aforo_maximo" name="aforo_maximo" required />
+
+        <label for="estado">Estado:</label>
+        <input type="text" id="estado" name="estado" required />
+
+        <label for="destacado">Destacado:</label>
+        <select id="destacado" name="destacado" required>
+          <option value="S">Sí</option>
+          <option value="N" selected>No</option>
+        </select>
+
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" name="precio" step="0.01" required />
+
+        <label for="tipo">Tipo:</label>
+        <input type="number" id="tipo" name="tipo" required />
+
+        <button type="submit">Guardar Cambios</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('evento-form').addEventListener('submit', async function (e) {
+      e.preventDefault(); // Evitar el comportamiento por defecto del formulario
+  
+      const nombre = document.getElementById('nombre').value.trim();
+      const descripcion = document.getElementById('descripcion').value.trim();
+      const aforoMaximo = document.getElementById('aforo_maximo').value;
+      const estado = document.getElementById('estado').value.trim();
+      const destacado = document.getElementById('destacado').value;
+      const precio = document.getElementById('precio').value;
+      const tipo = document.getElementById('tipo').value;
+  
+      const evento = {
+        nombre: nombre,
+        descripcion: descripcion,
+        aforoMaximo: +aforoMaximo,
+        estado: estado,
+        destacado: destacado,
+        precio: +precio,
+        tipo: { idTipo: +tipo }
+      };
+  
+      try {
+        const response = await fetch('http://localhost:9003/evento/alta', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(evento),
+        });
+  
+        if (response.ok) {
+          alert('Evento subido con éxito');
+          document.getElementById('evento-form').reset();
+          window.location.href = 'eventos.html';  // redirige al listado de eventos
+        } else {
+          const error = await response.json();
+          alert('Error al subir el evento: ' + (error.message || response.statusText));
+        }
+      } catch (error) {
+        console.error('Error al conectar con el servidor:', error);
+        alert('Error de conexión con el servidor');
+      }
+    });
+  </script>
+  
+</body>
+</html>

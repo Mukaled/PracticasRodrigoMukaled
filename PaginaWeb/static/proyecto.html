@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Proyecto Muka y Rodrigo Sport House</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="estilo.css">
+
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fuente Poppins de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- JavaScript principal -->
+    <script src="java.js" defer></script>
+</head>
+
+<body>
+        <!-- Encabezado -->
+        <header>
+            <!-- Logo centrado -->
+            <div class="logo-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnAtjrC5mxZYE1AQMiO0ZJ26faoOmqMM5lAA&s" alt="Logo de Eventos Deportivos" />
+            </div>
+    
+            <!-- Banner principal con evento destacado -->
+            <div class="banner">
+                <div class="banner-content">
+                    <h1>Página de eventos y noticias deportivas</h1>
+                </div>
+            </div>
+    
+            <!-- Barra de navegación debajo del logo -->
+            <div class="navigation">
+              <nav>
+                  <ul>
+                      <li><a href="#quienes-somos">Sobre Nosotros</a></li>
+                      <li><a href="#proximos-eventos">Eventos</a></li>
+                      <li><a href="#filtro-rapido">Filtrar eventos</a></li>
+                      <li><a href="#noticias">Noticias</a></li>
+                      <li><a href="#publica">Publica tu evento</a></li>
+                      <li><a href="#contacto">Contacto</a></li>
+                  </ul>
+                  <ul class="login">
+                    <li class="dropdown">
+                      <button class="dropbtn">Cliente <i class="fas fa-caret-down"></i></button>
+                      <div class="dropdown-content">
+                        <a href="login.html" id="cliente-login-btn">Iniciar sesión</a>
+                        <a href="registro.html" id="cliente-register-btn">Registrarse</a>
+                      </div>
+                    </li>
+                    <li class="dropdown">
+                      <button class="dropbtn">Profesional <i class="fas fa-caret-down"></i></button>
+                      <div class="dropdown-content">
+                        <a href="loginAdmin.html" id="profesional-login-btn">Iniciar sesión</a>
+                      </div>
+                    </li>
+                  </ul>
+                  
+              </nav>
+          </div>
+          
+        </header>
+
+        <section class="video-hero">
+          <video autoplay muted loop playsinline class="background-video">
+            <source src="Video/hd_1920_1080_30fps.mp4" type="video/mp4" />
+            Tu navegador no soporta el video HTML5.
+          </video>
+          <div class="video-overlay"></div>
+        
+          <div class="hero-text animated">
+            <h1>
+              <span>Disfruta</span> de la <span>emoción</span> y la <span>competencia</span>.
+            </h1>
+            <h2>
+              <span>Entérate</span> de la <span>actualidad</span> de los <span>eventos</span> del deporte.
+            </h2>
+            
+          </div>
+        </section>
+        
+        
+        
+                  
+
+                <!-- tus tarjetas aquí -->
+              </div>
+            </div>
+          </section>  
+      
+          <section id="noticias" class="noticias-deporte">
+            <h2>Noticias Deportivas</h2>
+            <div class="noticias-grid">
+                <div class="noticia">
+                    <img src="https://i.ytimg.com/vi/r1wXRdhnEh4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDaG6lPOgm77CpVpaysGYWtJrvTRQ" alt="Fútbol">
+                    <h4>LaLiga: Barcelona vence 4-3 al Real Madrid</h4>
+                    <p>Un clásico lleno de emoción donde Raphinha y Yamal lideraron la remontada. Mbappé marcó tres goles para el Madrid, que no fueron suficientes para llevarse los 3 puntos, con esta victoria el Barcelona hace que la liga sea prácticamente suya.</p>
+                </div>
+                <div class="noticia">
+                    <img src="https://rtvc-informativo.s3.amazonaws.com/assets/public/styles/amp_1200x900_4_3/public/migrados/Carlos-Alcaraz.jpg?itok=AV_C2MYs" alt="Tenis">
+                    <h4>Carlos Alcaraz, y su lesión.</h4>
+                    <p>Carlos Alcaraz sufrió una lesión en el antebrazo derecho que le impidió participar en el Masters 1000 de Roma en mayo de 2025. El tenista español experimentó molestias tras su participación en el Mutua Madrid Open, donde alcanzó los cuartos de final antes de retirarse debido al dolor.</p>
+                </div>
+                <div class="noticia">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2eNLxzthwOnbQ_SEPSm-hrljmGVgPLM7Q610Tdk6V4wZqrGZtb50ZX6xQ_zKUcecOMWM&usqp=CAU" alt="Maratón">
+                    <h4>Maratón de Boston: récord histórico</h4>
+                    <p>La keniana Jepchirchir rompe récord mundial femenino en una competencia inolvidable bajo la lluvia.</p>
+                </div>
+                <div class="noticia">
+                    <img src="https://images.daznservices.com/di/library/DAZN_News/5e/56/max-verstappen-red-bull-f1-2025_1tezziphu6wyc112obcqsq3tzk.png?t=-1115950539" alt="Automovilismo">
+                    <h4>Fórmula 1: Verstappen gana en Mónaco</h4>
+                    <p>El piloto de Red Bull dominó la carrera con una estrategia perfecta en boxes. Alonso segundo, Leclerc tercero.</p>
+                </div>
+        
+                <!-- Agregar nuevas noticias -->
+                <div class="noticia">
+                        <img src="https://imagenes.elpais.com/resizer/v2/OCIAPPV5CZD7EYUAJ3SVHQP7OE.jpg?auth=50c96d9dc4d22050c0340eebd49e60c0d418575f9a514088a41e11e70819b2ce&width=1200" alt="Ciclismo">
+                        <h3>Ciclismo</h3>
+                        <p>El holandés Van Uden se impone en Lecce en la cuarta etapa del Giro de Italia.</p>
+                    </a>
+                </div>
+        
+                <div class="noticia">
+                        <img src="https://media.eitb.eus/multimedia/images/2024/12/02/3289979/20241202222919_goalball-la-otra-cara_foto960.jpg" alt="Goalball">
+                        <h4>Conocemos el goalball, un deporte específico para personas ciegas y con discapacidad visual</h4>
+                        <p>Asistimos a un partido de goalball, un deporte específico para personas ciegas y con discapacidad visual. Juegan 3 contra 3 con un balón de cascabeles, marcas en el suelo y unas porterías y unas dimensiones de campo especiales.</p>
+                    </a>
+                </div>
+        
+                <!-- Puedes seguir agregando más noticias aquí -->
+            </div>
+        </section>
+        
+        
+
+    <!-- Resumen de próximos eventos -->
+    <section id="proximos-eventos">
+        <div class="container">
+            <h2>Próximos Eventos Deportivos</h2>
+            <div class="eventos">
+                <div class="evento">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrUhOU_4MqExIF6wft2yPmmcPdGyoOwQfZ4A&s" alt="Evento 1">
+                    <h3>Fútbol - Final Champions League</h3>
+                    <p>El mejor partido de la temporada. No te lo puedes perder. PSG - Inter de Milan.</p>
+                    <a href="https://es.uefa.com/uefachampionsleague/news/0296-1d2abd011185-6a4e7221cefd-1000--final-de-la-uefa-champions-league-2025-cuando-donde-equipos/" class="btn-detalles" target="_blank">Ver Detalles</a>
+                </div>
+                
+                <div class="evento">
+                    <img src="https://www.esmadrid.com/sites/default/files/styles/content_type_full/public/eventos/eventos/vuelta_casa_de_campo_2025.jpg?itok=m5PWEkJJ" alt="Evento 2">
+                    <h3>Maratón Ciudad 2025</h3>
+                    <p>Una carrera desafiante en la ciudad. El domingo 11 de mayo de 2025 se celebrará la 14ª edición de la Vuelta a la Casa de Campo, sobre una distancia de 16,5 kilómetros.</p>
+                    <a href="https://www.vueltacasadecampo.com/" class="btn-detalles" target="_blank">Ver Detalles</a>
+                </div>
+                
+                <div class="evento">
+                    <img src="https://www.lasoci.org/wp-content/uploads/2024/12/padelmadrid3-1024x768.jpg" alt="Evento 3">
+                    <h3>Torneos de padel</h3>
+                    <p>Torneos ideales para jugadores novatos que quieren mejorar sus habilidades en el padel</p>
+                    <a href="https://www.padelnest.com/torneos?location=Madrid" class="btn-detalles" target="_blank">Ver Detalles</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+<!-- Sección “Quiénes Somos” -->
+<section id="quienes-somos">
+    <div class="container">
+      <h2>¿Quiénes somos?</h2> <!-- ya bien hecho -->
+      <p>Somos un equipo apasionado por el deporte. Nuestra misión es enseñaros la actualidad del deporte, así como brindar información sobre los eventos deportivos que estén cerca de celebrarse.</p>
+  
+      <div class="team">
+        <!-- Mukaled -->
+        <div class="team-member" data-detail="detalle-mukaled">
+          <div class="card">
+            <div class="card-front">
+              <div class="img-container">
+                <img src="fotos/muka-foto.png" alt="Mukaled Altakrity">
+                <div class="name-overlay">Mukaled Altakrity</div>
+              </div>
+            </div>
+            <div class="card-back">
+                <h1>Mukaled Altakrity</h1>
+              <p style="color: rgb(255, 255, 255)">Apasionado de la Fórmula 1, gimnasio y creatina.</p>
+              <a href="mukaled.html">
+              <button class="info-btn">Más información</button>
+              </a>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Rodrigo Hurtado -->
+        <div class="team-member" data-detail="detalle-rodrigo">
+          <div class="card">
+            <div class="card-front">
+              <div class="img-container">
+                <img src="fotos/foto-rodri.png" alt="Rodrigo Hurtado">
+                <div class="name-overlay">Rodrigo Hurtado</div>
+              </div>
+            </div>
+            <div class="card-back">
+                <h1>Rodrigo Hurtado</h1>
+              <p style="color: rgb(255, 255, 255)">Apasionado del fútbol y del Real Madrid.</p>
+              <a href="rodrigo.html">
+              <button class="info-btn">Más información</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Detalle Mukaled -->
+  <section id="detalle-mukaled" class="miembro-detalle">
+    <h2>Mukaled Altakrity</h2>
+    <img src="assets/muka-foto.png" alt="Mukaled Altakrity">
+    <p>Biografía completa de Mukaled: entusiasta de la Fórmula 1, aficionado al gimnasio, experto en creatina y programador en crecimiento.</p>
+  </section>
+  
+  <!-- Detalle Rodrigo -->
+  <section id="detalle-rodrigo" class="miembro-detalle">
+    <h2>Rodrigo Hurtado</h2>
+    <img src="assets/rodrigo-foto.png" alt="Rodrigo Hurtado">
+    <p>Biografía completa de Rodrigo: apasionado del fútbol, seguidor del Real Madrid y desarrollador web.</p>
+  </section>
+  
+<!-- FOOTER -->
+<footer id="contacto" class="site-footer">
+    <div class="footer-overlay"></div>
+    <div class="footer-content container">
+      <div class="footer-col">
+        <h4>Usuarios</h4>
+        <ul>
+          <li><a href="#">Política Cookies</a></li>
+          <li><a href="#">Política Privacidad</a></li>
+          <li><a href="#">Aviso Legal</a></li>
+          <li><a href="#">Protocolo COVID</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Web</h4>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Eventos</a></li>
+          <li><a href="#">Noticias</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sport House</h4>
+        <ul>
+          <li>Madrid, Spain</li>
+          <li>Tel: +34 111 222 333</li>
+          <li>Email: contacto@sporthouse.es</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <div class="social-icons">
+          <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.twitter.com" target="_blank" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+      
+    <div class="footer-bottom">
+      <p>&copy; 2025 Desarrollo web por Sport House Team</p>
+    </div>    
+<!-- Flecha para volver arriba -->
+<button id="btn-top" title="Volver arriba">
+  <i class="fas fa-arrow-up"></i>
+</button>
+      
+  </footer>
+</body>
+</html>
